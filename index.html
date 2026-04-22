@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IOS MASTER | CLI Generator</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body data-theme="dark">
+    <div class="app-container">
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <i class="fas fa-microchip"></i>
+                <span>IOS MASTER</span>
+            </div>
+            
+            <div class="sidebar-section">
+                <h3>Routing</h3>
+                <ul class="nav-menu">
+                    <li data-id="ospf" class="active"><i class="fas fa-route"></i> OSPF v2</li>
+                    <li data-id="eigrp"><i class="fas fa-project-diagram"></i> EIGRP</li>
+                    <li data-id="rip"><i class="fas fa-exchange-alt"></i> RIP v2</li>
+                    <li data-id="bgp"><i class="fas fa-globe"></i> BGP</li>
+                    <li data-id="static"><i class="fas fa-map-signs"></i> Static Route</li>
+                </ul>
+            </div>
+
+            <div class="sidebar-section">
+                <h3>Switching</h3>
+                <ul class="nav-menu">
+                    <li data-id="vlan"><i class="fas fa-network-wired"></i> VLANs</li>
+                    <li data-id="stp"><i class="fas fa-tree"></i> Spanning Tree</li>
+                    <li data-id="etherchannel"><i class="fas fa-link"></i> EtherChannel</li>
+                    <li data-id="vtp"><i class="fas fa-database"></i> VTP</li>
+                </ul>
+            </div>
+
+            <div class="sidebar-section">
+                <h3>Security</h3>
+                <ul class="nav-menu">
+                    <li data-id="acl"><i class="fas fa-filter"></i> ACLs</li>
+                    <li data-id="port-security"><i class="fas fa-shield-alt"></i> Port Security</li>
+                    <li data-id="ssh"><i class="fas fa-key"></i> SSH Access</li>
+                    <li data-id="nat"><i class="fas fa-random"></i> NAT / PAT</li>
+                </ul>
+            </div>
+
+            <div class="sidebar-section">
+                <h3>IP Services</h3>
+                <ul class="nav-menu">
+                    <li data-id="dhcp"><i class="fas fa-address-card"></i> DHCP Server</li>
+                    <li data-id="dns"><i class="fas fa-search-location"></i> DNS (Basic)</li>
+                    <li data-id="ntp"><i class="fas fa-clock"></i> NTP</li>
+                </ul>
+            </div>
+
+            <div class="sidebar-section">
+                <h3>Fundamentals</h3>
+                <ul class="nav-menu">
+                    <li data-id="interface"><i class="fas fa-ethernet"></i> Interface Config</li>
+                    <li data-id="arp"><i class="fas fa-id-badge"></i> ARP & ICMP</li>
+                    <li data-id="cdp-lldp"><i class="fas fa-eye"></i> CDP / LLDP</li>
+                    <li data-id="mac-table"><i class="fas fa-list-ul"></i> MAC Table</li>
+                </ul>
+            </div>
+
+            <div class="sidebar-section">
+                <h3>Management</h3>
+                <ul class="nav-menu">
+                    <li data-id="console"><i class="fas fa-terminal"></i> Console & Login</li>
+                    <li data-id="telnet"><i class="fas fa-sign-in-alt"></i> Telnet</li>
+                    <li data-id="banner"><i class="fas fa-flag"></i> Banner MOTD</li>
+                </ul>
+            </div>
+
+            <div class="sidebar-section">
+                <h3>Tools</h3>
+                <ul class="nav-menu">
+                    <li data-id="monitoring"><i class="fas fa-search-plus"></i> Ping & Trace</li>
+                    <li data-id="logging"><i class="fas fa-file-alt"></i> Syslog / Logging</li>
+                    <li data-id="debug"><i class="fas fa-bug"></i> Debug Commands</li>
+                </ul>
+            </div>
+            
+            <div class="sidebar-footer">
+                <a href="https://github.com/faridhc" target="_blank" class="github-link">
+                    <i class="fab fa-github"></i> github.com/faridhc
+                </a>
+            </div>
+        </nav>
+
+        <main class="content">
+            <header class="top-bar">
+                <div class="search-bar">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Search protocol or command...">
+                </div>
+                <div class="user-actions">
+                    <div class="language-selector">
+                        <select id="lang-select">
+                            <option value="en">EN</option>
+                            <option value="az">AZ</option>
+                            <option value="ru">RU</option>
+                        </select>
+                    </div>
+                    <button id="theme-toggle" class="icon-btn"><i class="fas fa-moon"></i></button>
+                    <div class="divider"></div>
+                    <div class="user-profile">
+                        <div class="avatar">A</div>
+                        <span>Admin</span>
+                    </div>
+                </div>
+            </header>
+
+            <div id="generator-view" class="view-container">
+                <div class="protocol-header">
+                    <div class="header-main">
+                        <h1 id="protocol-title">OSPF v2 Configuration</h1>
+                        <p id="protocol-desc">Open Shortest Path First (OSPF) routing configuration.</p>
+                    </div>
+                    <div class="header-actions">
+                        <button id="copy-all-btn" class="primary-btn"><i class="fas fa-copy"></i> Copy All</button>
+                    </div>
+                </div>
+
+                <div class="dashboard-grid">
+                    <div class="command-card primary">
+                        <div class="card-header">
+                            <div class="title-group">
+                                <i class="fas fa-terminal"></i>
+                                <h3>Configuration Commands</h3>
+                            </div>
+                            <button class="copy-btn" onclick="copyToClipboard('config-code')">Copy</button>
+                        </div>
+                        <pre id="config-code">router ospf 1
+ network 192.168.1.0 0.0.0.255 area 0
+ network 10.0.0.0 0.0.0.3 area 0
+ passive-interface GigabitEthernet0/0
+ default-information originate</pre>
+                    </div>
+
+                    <div class="command-card">
+                        <div class="card-header">
+                            <div class="title-group">
+                                <i class="fas fa-check-circle"></i>
+                                <h3>Verification</h3>
+                            </div>
+                            <button class="copy-btn" onclick="copyToClipboard('verify-code')">Copy</button>
+                        </div>
+                        <pre id="verify-code">show ip ospf neighbor
+show ip ospf interface brief
+show ip route ospf</pre>
+                    </div>
+
+                    <div class="command-card">
+                        <div class="card-header">
+                            <div class="title-group">
+                                <i class="fas fa-tools"></i>
+                                <h3>Troubleshooting</h3>
+                            </div>
+                            <button class="copy-btn" onclick="copyToClipboard('trouble-code')">Copy</button>
+                        </div>
+                        <pre id="trouble-code">debug ip ospf events
+clear ip ospf process</pre>
+                    </div>
+
+                    <div class="info-card">
+                        <div class="card-header">
+                            <div class="title-group">
+                                <i class="fas fa-info-circle"></i>
+                                <h3>Protocol Insights</h3>
+                            </div>
+                        </div>
+                        <div id="protocol-long-desc" class="long-description">
+                            OSPF (Open Shortest Path First) is the industry-standard Link-State routing protocol. It operates by building a complete map of the network topology (LSDB) and using the Dijkstra Shortest Path First (SPF) algorithm to calculate the best route to every destination.<br><br>Key Technical Details:<br>• Administrative Distance: 110<br>• Metric: Cost (calculated as Reference Bandwidth / Interface Bandwidth)<br>• Areas: Uses Area 0 as the backbone. All other areas must connect to Area 0 via an ABR (Area Border Router).<br>• Hello/Dead Timers: Default is 10/40 seconds on broadcast links.<br>• Convergence: Very fast, as it uses triggered updates via LSAs (Link State Advertisements).
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div id="toast" class="toast"><i class="fas fa-check-circle"></i> Copied to clipboard!</div>
+    <script src="script.js"></script>
+</body>
+</html>
